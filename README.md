@@ -9,7 +9,7 @@ ChemRAG achieves **88.3% Top-1 catalyst accuracy** and **39.0% Top-1 solvent acc
 
 ---
 
-## Architecture
+## Architecture Of ChemRAG
 
 ```
 Query SMILES (reactants >> products)
