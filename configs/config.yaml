@@ -1,0 +1,89 @@
+# ============================================================
+#  ChemRAG Configuration
+#  All hyperparameters in one place.
+#  Override via command-line or by editing this file.
+# ============================================================
+
+# ── Data ─────────────────────────────────────────────────────
+data:
+  path: "data/uspto_llm_clean.csv"
+  split_seed: 42
+  train_frac: 0.80
+  val_frac:   0.10
+  test_frac:  0.10
+
+# ── Preprocessing ─────────────────────────────────────────────
+preprocessing:
+  room_temp_value: 25.0          # Celsius for "room temperature"
+  overnight_seconds: 57600       # 16 hours
+  label_vocab_size: 20           # Top-N solvents / catalysts kept
+  null_label: "not specified"    # Placeholder for missing conditions
+  smiles_col: "smiles"
+  solvent_col: "solvents"
+  catalyst_col: "catalysts"
+  temperature_col: "temperature"
+
+# ── Fingerprints ──────────────────────────────────────────────
+fingerprints:
+  # DRFP (Stage 1 - primary retrieval fingerprint)
+  drfp_dim: 2048
+  drfp_radius: 3
+  drfp_rings: true
+
+  # Morgan (structural block in reranker)
+  morgan_radius: 2
+  morgan_bits: 1024              # per molecule; concat = 2048
+
+# ── FAISS Index ───────────────────────────────────────────────
+faiss:
+  index_type: "IVFFlat"          # IVFFlat = fast ANN search
+  n_list: 512                    # Voronoi cells
+  n_probe: 32                    # Cells searched per query
+  metric: "L2"
+  use_gpu: false                 # Set true if faiss-gpu installed
+  gpu_id: 0
+
+# ── Retrieval ─────────────────────────────────────────────────
+retrieval:
+  top_k_faiss: 50                # Candidates returned by FAISS
+  top_k_rerank: 10               # Candidates after reranking
+  top_k_return: 5                # Final neighbours for vote (K)
+
+# ── Reranker ──────────────────────────────────────────────────
+reranker:
+  # Feature block dimensions (must sum to 332)
+  dim_structural: 192            # prod (64) + rct (64) + delta (64)
+  dim_reaction_centre: 32
+  dim_functional_groups: 40
+  dim_pharmacophore: 16
+  dim_reaction_type: 20
+  dim_polarity: 16
+  dim_steric: 16
+  total_dim: 332
+
+  # Scoring weights (must sum to 1.0)
+  weights:
+    drfp:     0.35
+    struct:   0.25
+    rc:       0.20
+    fg:       0.12
+    rt:       0.08
+
+  # Number of functional group SMARTS patterns
+  n_fg_patterns: 40
+  # Number of reaction type SMARTS patterns
+  n_rt_patterns: 20
+
+# ── Evaluation ────────────────────────────────────────────────
+evaluation:
+  n_eval: 500                    # Reactions to evaluate
+  top_k_values: [1, 3, 5]        # Accuracy thresholds
+  seed: 42
+
+# ── Output ────────────────────────────────────────────────────
+output:
+  dir: "results/"
+  fp_file: "index_fps.npy"
+  faiss_file: "faiss.index"
+  feat_file: "index_feats.npy"
+  index_csv: "index_reactions.csv"

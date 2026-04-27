@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.env
+.venv/
+*.npy
+*.index
+data/*.csv
+results/*.csv
+results/*.index
+results/*.npy
+.ipynb_checkpoints/
+*.log
