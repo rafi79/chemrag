@@ -1,7 +1,6 @@
 # ChemRAG: Chemistry-Aware Retrieval-Augmented Pipeline for Reaction Condition Prediction
 
 [![Python](https://img.shields.io/badge/Python-3.9%2B-blue)](https://www.python.org/)
-[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 [![Paper](https://img.shields.io/badge/Paper-IEEE-red)](paper/chemrag_ieee_final.pdf)
 
 > **Training-free reaction condition prediction using DRFP + FAISS + Chemistry-Aware Reranking**
@@ -136,23 +135,3 @@ python scripts/run_evaluation.py \
 | Morgan RAG (K=15) | 35.5% | 53.0% | 88.1% | 94.1% |
 | DRFP RAG (no reranker) | 37.6% | 51.0% | 87.8% | 92.2% |
 | **ChemRAG (ours)** | **39.0%** | **53.3%** | **88.3%** | **93.0%** |
-
----
-
-## Citation
-
-```bibtex
-@inproceedings{chemrag2025,
-  title     = {ChemRAG: A Chemistry-Aware Retrieval-Augmented Pipeline
-               for Reaction Condition Prediction},
-  author    = {Anonymous},
-  booktitle = {IEEE Conference},
-  year      = {2025}
-}
-```
-
----
-
-## License
-
-MIT License — see [LICENSE](LICENSE).
